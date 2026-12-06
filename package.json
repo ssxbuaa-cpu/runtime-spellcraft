@@ -1,0 +1,41 @@
+{
+  "name": "runtime-spellcraft",
+  "version": "0.1.0",
+  "private": true,
+  "license": "0BSD",
+  "description": "An agent that creates, runs, observes and repairs native 3D spells in a shared physics runtime.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --pool=threads --maxWorkers=1",
+    "check:repository": "node scripts/check-repository.mjs",
+    "experiment:agent": "node --experimental-transform-types scripts/run-agent.ts",
+    "verify:agent": "node --experimental-transform-types scripts/verify-agent.ts",
+    "browser:install": "node scripts/browser-tests.mjs install chromium --only-shell",
+    "test:browser": "node scripts/browser-tests.mjs test"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "^0.187.0",
+    "three.quarks": "0.17.1",
+    "undici": "8.12.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.15.0",
+    "github-slugger": "^2.0.0",
+    "globals": "^17.14.0",
+    "marked": "^18.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}
